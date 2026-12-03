@@ -19,10 +19,11 @@ build:
 palette:
     node scripts/.internal/palette.ts
 
-# Describe a change for the next release (a changeset); every change of src/ needs one
+# Describe a change and version it in the branch (a changeset, then package.json and CHANGELOG.md); every change of src/ needs one
 [group('dev')]
 changeset:
     pnpm changeset
+    pnpm changeset version
 
 # Record the screenshots again after a deliberate change of the look; read the diff of every changed image
 [group('maintenance')]

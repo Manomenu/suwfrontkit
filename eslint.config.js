@@ -10,6 +10,7 @@ const BROWSER_STORAGE_FIX = `A component keeps its state in React or takes it fr
 export default defineConfig(
     strict({
         root: import.meta.dirname,
+        tailwindEntryPoint: ".storybook/storybook.css",
         projects: ["./tsconfig.json", "./tsconfig.node.json"],
         ignores: ["storybook-static", "visual/results"],
         untyped: ["prettier.config.js", "gate/consumer/app/**"],

@@ -18,6 +18,7 @@ visual/results/
 .vscode/*.log
 docs/visual/plan/
 docs/visual/recap/
+docs/visual/proof/
 docs/visual/deviation/
 docs/visual/qa/
 docs/visual/guardrails/
