@@ -16,9 +16,11 @@ This repository is a published library: `@maniumek/suwfrontkit` on npmjs.com. It
 
 ## Releases
 
-- Every change of `src/` carries a changeset (`just changeset`): patch for a fix, minor for something new, and while the
-  version is 0.x also minor for a breaking change, with what an app must change written in the changeset.
-- CI publishes with npm trusted publishing after the "Version Packages" pull request is merged.
+- Every change of `src/` carries its new version: `just changeset` writes a changeset and versions it in the branch
+  (`package.json` and the changelog): patch for a fix, minor for something new, and while the version is 0.x also minor for a
+  breaking change, with what an app must change written in it.
+- The merge publishes with npm trusted publishing, with no further pull request or click. A change outside `src/` carries no
+  version and publishes nothing.
 
 ## Rules
 

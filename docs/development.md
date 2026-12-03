@@ -4,7 +4,7 @@
 
 - Node 24 and pnpm 11 (`corepack enable`), `just`.
 - A POSIX shell: on Windows use Git Bash (the steps of the gate and the scripts in `scripts/.internal/` are bash). Agents call
-  `pnpm exec suwgate check` and the scripts directly, humans use `just`.
+  `pnpm exec suwgate` and the scripts directly, humans use `just`.
 - Once per machine `pnpm exec playwright install chromium` (`just sync` does it), for the story tests and the consumer test.
 - Docker or Podman (as `docker`) for the visual tests: they run in `mcr.microsoft.com/playwright:v1.65.1-noble`, so a screenshot
   taken on a laptop matches CI.
@@ -16,9 +16,9 @@
 just                  # every recipe, grouped
 just storybook        # every component in every state, on http://localhost:6006
 just check-quick      # the guards, palette, and tsc, eslint, shellcheck for what changed: seconds
-just check            # the whole gate, the same CI runs
+just check            # the whole gate, the same CI runs (an agent leaves it to CI)
 just visual-update    # record the screenshots again after a deliberate change of the look
-just changeset        # describe a change of src/ for the next release
+just changeset        # describe a change of src/ and version it in the branch
 just palette          # regenerate src/theme/palette.css
 ```
 
@@ -96,6 +96,10 @@ recorded screenshots, each with the command that regenerates it. It guards only 
 `.githooks/pre-commit` runs `suwgate hook pre-commit`: gitleaks on what is being committed (a secret found after the push is
 already on GitHub and in every clone), then the quick gate.
 
+`.githooks/pre-push` runs `suwgate hook pre-push`, and the Bash PreToolUse hook `suwgate hook guard-pr` an agent's `git push` and
+`gh pr create`: both refuse a commit without a ship record. `pnpm exec suwgate ship` writes it after every step of the gate but the
+e2e tests whose files did not change.
+
 ## Personal agent rules
 
 Rules that are yours alone (how you commit, which tools you use) go in `CLAUDE.local.md`:
@@ -103,7 +107,7 @@ Claude Code loads it, and git ignores it.
 
 ## Worktrees
 
-Two checkouts (agents in worktrees) can run the full gate at once: the visual tests run inside their own container, and the
+Two checkouts (agents in worktrees) can run `suwgate ship` at once: the visual tests run inside their own container, and the
 consumer test serves its app on a free port of 127.0.0.1.
 
 ## Editors
@@ -114,6 +118,6 @@ Personal files (.idea/) are ignored.
 
 ## Releasing
 
-Changesets keeps the version and the CHANGELOG. On `master`, CI opens or updates a "Version Packages" pull request that
-applies the waiting changesets; merging it makes CI publish to npmjs.com through npm trusted publishing (OIDC, no token,
-provenance attached). The first version is published by hand, once: see the README.
+Changesets keeps the version and the CHANGELOG. A branch that changes `src/` carries its changeset already versioned
+(`just changeset`), which the gate's `changeset` step checks; merging it makes CI publish that version to npmjs.com through npm
+trusted publishing (OIDC, no token, provenance attached). The first version is published by hand, once: see the README.

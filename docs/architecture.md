@@ -10,10 +10,10 @@ lines: a new top-level folder needs its line here, a deleted one loses it.
 - `visual/` — Playwright tests over the built Storybook, run by suwgate's `visual` step in the Playwright image: every story against its screenshot in `snapshots/` at 1920x1080 and 3440x1440 with axe, and the font test.
 - `scripts/` — `scripts/.internal/` holds tools the gate and `just` run: `palette.ts` generates `src/theme/palette.css`, `visual-update.sh` records the screenshots again; suwgate refuses a script nothing calls.
 - `.storybook/` — Storybook for React and Vite: the stories of `src/`, the a11y addon failing a story test on any violation, and the CSS that loads Tailwind with the theme.
-- `.changeset/` — changesets: one Markdown file per change waiting for the next release, and the config (public access, base branch `master`, only `src/` needs a changeset).
-- `.github/` — `workflows/ci.yml`: suwgate's reusable gate on every push and pull request, then on `master` its release workflow (changesets opens the "Version Packages" pull request) and the publish job, kept here for npm trusted publishing.
-- `.claude/` — the committed Claude Code settings: the Stop hook runs `suwgate hook stop` (the quick gate), the PreToolUse hook `suwgate hook guard-edit` (protects generated files and the gate; `ALLOW_GATE_EDIT=1 claude` lifts the last).
-- `.githooks/` — `pre-commit` runs `suwgate hook pre-commit` (gitleaks on what is being committed, then the quick gate); `just sync` enables it.
+- `.changeset/` — the changesets config (public access, base branch `master`, only `src/` needs a changeset); a changeset is versioned in its branch, so none waits here on `master`.
+- `.github/` — `workflows/ci.yml`: suwgate's reusable gate on every push and pull request, then on `master` its release workflow (publishes the version a merge brought) and the publish job, kept here for npm trusted publishing.
+- `.claude/` — the committed Claude Code settings: the Stop hook runs `suwgate hook stop` (the quick gate), the PreToolUse hooks `suwgate hook guard-edit` (protects generated files and the gate) and `suwgate hook guard-pr` (refuses a push or pull request without a ship record).
+- `.githooks/` — `pre-commit` runs `suwgate hook pre-commit` (gitleaks on what is being committed, then the quick gate), `pre-push` runs `suwgate hook pre-push` (refuses a push without a ship record); `just sync` enables them.
 - `.vscode/` — the editor's glue, shared: recommended extensions, formatter per language, file nesting, debug launch, tasks that call the gate. No style rules (they live in `.editorconfig` and `prettier.config.js`, so every editor agrees).
 - `docs/` — documentation for people working on the repo: this map, `development.md`, the specs in `visual/spec/` (their acceptance criteria live as guardrails, see AGENTS.md), drafts of specs ahead of their feature in `draft/spec/`, decisions above one component in `adr/`.
 
