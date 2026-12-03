@@ -41,3 +41,10 @@ it("shows the icon it is given in place of the i, such as one that tells two tip
     expect(button.querySelectorAll("svg")).toHaveLength(1);
     expect(button.querySelector("svg")?.getAttribute("data-testid")).toBe("usage-icon");
 });
+
+it("is named by the label an app gives it, such as one in the app's own language", () => {
+    render(<InfoTip about="Ulica" label="O polu Ulica" help="Nazwa ulicy bez numeru." />);
+
+    expect(screen.getByRole("button", { name: "O polu Ulica" })).toBeDefined();
+    expect(screen.queryByRole("button", { name: "About Ulica" })).toBeNull();
+});
