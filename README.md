@@ -446,8 +446,8 @@ Rules for changing the library: [AGENTS.md](AGENTS.md). How it is built: [docs/a
 ## Release
 
 Changesets and npm trusted publishing from GitHub Actions (`.github/workflows/ci.yml`, which calls suwgate's reusable gate
-and release workflows and keeps the publish job): merge the "Version Packages" pull request that CI keeps open, and CI
-publishes with provenance.
+and release workflows and keeps the publish job): a pull request that changes `src/` carries its version (`just changeset`),
+and its merge makes CI publish it with provenance.
 
 The first version is published by hand, once, because npm configures a trusted publisher on a package that exists:
 
@@ -458,6 +458,6 @@ The first version is published by hand, once, because npm configures a trusted p
 3. On npmjs.com, the package's Settings, Trusted Publisher, GitHub Actions: organization or user `Manomenu`, repository
    `suwfrontkit`, workflow filename `ci.yml`, no environment, and allow `npm publish` (new configurations allow only
    staged publishing until it is ticked).
-4. Within two days (an unused configuration expires): merge the "Version Packages" pull request that CI opened from the
-   waiting changeset. CI publishes 0.1.0 through OIDC, with provenance.
+4. Within two days (an unused configuration expires): merge a pull request that carries a versioned changeset
+   (`just changeset`). CI publishes its version through OIDC, with provenance.
 5. Then, in the package's Settings, Publishing access: require two-factor authentication and disallow tokens.
