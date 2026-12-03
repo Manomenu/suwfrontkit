@@ -10,11 +10,13 @@ const INFO_ICON = (
 
 export function InfoTip({
     about,
+    label = `About ${about}`,
     help,
     icon = INFO_ICON,
     onOpenChange,
 }: {
     about: string;
+    label?: string;
     help: ReactNode;
     icon?: ReactNode;
     onOpenChange?: (open: boolean) => void;
@@ -38,7 +40,7 @@ export function InfoTip({
                         }}
                         className="inline-flex size-5 shrink-0 cursor-help items-center justify-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg:not([class*='size-'])]:size-3.5"
                     >
-                        <span className="sr-only">About {about}</span>
+                        <span className="sr-only">{label}</span>
                         {icon}
                     </button>
                 </Tooltip.Trigger>
