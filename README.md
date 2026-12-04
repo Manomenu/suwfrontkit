@@ -379,8 +379,10 @@ example a button that shows a `Diff`). It fetches nothing.
 - The whole list given: it pages through it by itself, `pageSize` entries a page (20 by default).
 - One page from the server: pass that page's `entries` with `total` (all entries), or with `hasNext` when the total is
   unknown, and `page` with `onPageChange`; `loading` and `failure` show in place of the entries.
-- `page` with `onPageChange` makes the paging controlled; without them it keeps the page itself. When everything fits on
-  one page, no paging is drawn. With no entries it says so (`labels.empty`).
+- `page` with `onPageChange` makes the paging controlled; without them it keeps the page itself. With no entries it says so
+  (`labels.empty`).
+- When everything fits on one page: given the whole list, no paging is drawn; paged by the app (`page`, `total` or
+  `hasNext` passed), the controls are hidden but keep their space, so a second page moves nothing above them.
 
 ## Diff
 
