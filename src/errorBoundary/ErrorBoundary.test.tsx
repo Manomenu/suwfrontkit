@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
+import { AppShell } from "../appShell/AppShell.js";
+import { NavLink } from "../appShell/NavLink.js";
 import { ErrorBoundary } from "./ErrorBoundary.js";
 import { ErrorScreen } from "./ErrorScreen.js";
 
@@ -68,32 +70,104 @@ it("renders the app's own fallback with the error and the retry", () => {
     expect(screen.getByText("Report")).toBeTruthy();
 });
 
-it("a new key resets the boundary, as when the app moves to another screen", () => {
-    function Screens() {
-        const [screenName, setScreenName] = useState("report");
-        return (
-            <>
-                <button
-                    type="button"
-                    onClick={() => {
-                        broken = false;
-                        setScreenName("companies");
-                    }}
-                >
-                    Companies
-                </button>
-                <ErrorBoundary key={screenName}>
-                    <Report />
-                </ErrorBoundary>
-            </>
-        );
-    }
-    render(<Screens />);
-    expect(screen.getByRole("alert")).toBeTruthy();
+const failing = new Set<string>();
+let mounts = 0;
 
-    fireEvent.click(screen.getByRole("button", { name: "Companies" }));
+function Screen({ path }: { path: string }) {
+    const [mount] = useState(() => ++mounts);
+    if (failing.has(path)) throw new Error(`${path} failed`);
+    return <p>{`${path}, mount ${String(mount)}`}</p>;
+}
 
-    expect(screen.getByText("Report")).toBeTruthy();
+function Routes({ first, onError }: { first: string; onError?: (error: unknown) => void }) {
+    const [path, setPath] = useState(first);
+    return (
+        <>
+            <nav>
+                {["/facts", "/articles", "/actions"].map((to) => (
+                    <button
+                        key={to}
+                        type="button"
+                        onClick={() => {
+                            setPath(to);
+                        }}
+                    >
+                        {to}
+                    </button>
+                ))}
+            </nav>
+            <ErrorBoundary resetKey={path} {...(onError === undefined ? {} : { onError })}>
+                <Screen path={path} />
+            </ErrorBoundary>
+        </>
+    );
+}
+
+const go = (to: string) => {
+    fireEvent.click(screen.getByRole("button", { name: to }));
+};
+
+it("AC-screen-failure-1: a failed screen draws afresh when the key changes, and one failing as the key changes is reported once", () => {
+    failing.clear();
+    failing.add("/facts");
+    const onError = vi.fn();
+    render(<Routes first="/facts" onError={onError} />);
+    expect(screen.getByRole("alert").textContent).toContain("/facts failed");
+
+    go("/articles");
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByText(/^\/articles, mount/)).toBeTruthy();
+
+    failing.add("/actions");
+    onError.mockClear();
+    go("/actions");
+    expect(screen.getByRole("alert").textContent).toContain("/actions failed");
+    expect(onError).toHaveBeenCalledTimes(1);
+
+    failing.delete("/facts");
+    go("/facts");
+    expect(screen.getByText(/^\/facts, mount/)).toBeTruthy();
+});
+
+it("AC-screen-failure-2: a new key leaves a healthy screen mounted, with its state", () => {
+    failing.clear();
+    render(<Routes first="/facts" />);
+    const mount = /mount (\d+)/.exec(screen.getByText(/^\/facts, mount/).textContent)?.[1];
+
+    go("/articles");
+
+    expect(screen.getByText(/^\/articles, mount/).textContent).toBe(`/articles, mount ${String(mount)}`);
+});
+
+it("AC-screen-failure-4: a screen failing in the content of the app shell leaves the header and the panel with its links", () => {
+    failing.clear();
+    failing.add("/facts");
+    render(
+        <AppShell
+            appIcon={<svg />}
+            appTitle="myapp"
+            home={(link) => <a href="/" {...link} />}
+            panel={
+                <nav aria-label="Main">
+                    <NavLink href="/facts" icon={<svg />} label="Facts" current />
+                </nav>
+            }
+            panelLabel="Navigation panel"
+            storageKey="test.screen-failure"
+        >
+            <ErrorBoundary resetKey="/facts">
+                <Screen path="/facts" />
+            </ErrorBoundary>
+        </AppShell>,
+    );
+
+    expect(screen.getByRole("link", { name: "myapp" }).getAttribute("href")).toBe("/");
+    expect(
+        within(screen.getByRole("navigation", { name: "Main" }))
+            .getByRole("link", { name: "Facts" })
+            .getAttribute("href"),
+    ).toBe("/facts");
+    expect(screen.getByRole("alert").textContent).toContain("/facts failed");
 });
 
 it("the screen takes its labels from the app and shows no empty message for a thrown non-error", () => {

@@ -11,6 +11,7 @@ interface Props {
     children: ReactNode;
     fallback?: (failure: Failure) => ReactNode;
     onError?: (error: unknown, info: ErrorInfo) => void;
+    resetKey?: unknown;
 }
 
 interface State {
@@ -30,6 +31,10 @@ export class ErrorBoundary extends Component<Props, State> {
 
     override componentDidCatch(error: unknown, info: ErrorInfo) {
         this.props.onError?.(error, info);
+    }
+
+    override componentDidUpdate(previous: Props, before: State) {
+        if (before.caught !== null && !Object.is(previous.resetKey, this.props.resetKey)) this.retry();
     }
 
     retry = () => {

@@ -166,8 +166,11 @@ export function Companies() {
   welcome).
 - `Paper` with a `title` is a region named by its `h2`, for a titled card such as a History panel.
 - `ErrorScreen` is the screen of a failure: the default fallback of `ErrorBoundary` with a retry button, or, in an app's own
-  `fallback`, with the app's `title` and `actions` (links back, a reload) in place of the retry:
-  `<ErrorBoundary fallback={({ error }) => <ErrorScreen error={error} title="This screen failed to open." actions={…} />}>`.
+  `fallback`, with the app's `title` and `actions` (links back, a reload) in place of the retry. `ErrorBoundary` with
+  `resetKey` tries its children again by itself when the key changes while it shows a failure, and does nothing to a healthy
+  screen; the kit knows no router, so the app passes what names the screen. Put it in the content of `AppShell`, so the panel
+  stays when a screen fails:
+  `<ErrorBoundary resetKey={pathname} fallback={({ error }) => <ErrorScreen error={error} title="This screen failed to open." actions={…} />}>`.
 - `SegmentedControl` picks one of a few options, all visible (a radio group: `label`, `options`, `value`, `onValueChange`);
   clicking the checked option keeps it.
 - `PreviousNext` is the Previous / counter / Next bar of `Paginated`, for any walk through a list (pages, current steps): a
@@ -368,7 +371,8 @@ passes none). The library holds no translations and no date library.
 
 ## History
 
-`History` lists changes newest first as the app orders them: when (`at`, a `Date` or an ISO string), who, what happened
+`History` lists changes newest first as the app orders them: when (`at`, a `Date` or an ISO string), who (`who`, left out
+when the app records no author), what happened
 (any node, such as a `Badge` and a sentence), and optionally `details` folded under a `<details>` and `actions` (for
 example a button that shows a `Diff`). It fetches nothing.
 

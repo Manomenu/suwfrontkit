@@ -145,3 +145,22 @@ it("shows the loading line and the failure of a server page in place of the entr
     rerender(<History entries={[]} total={45} page={2} failure="The history could not be loaded." />);
     expect(screen.getByRole("alert").textContent).toBe("The history could not be loaded.");
 });
+
+it("AC-history-author-1: an entry without who shows its time and what happened with nothing for the author, one with who shows it between them", () => {
+    render(
+        <History
+            entries={[
+                { id: "2", at: "2026-11-19T14:05:00Z", what: "edited article cennik" },
+                { id: "1", at: "2026-11-18T09:30:00Z", who: "Anna", what: "added article cennik" },
+            ]}
+            locale="en-GB"
+            timeZone="UTC"
+        />,
+    );
+
+    const items = within(screen.getByRole("list", { name: "History" })).getAllByRole("listitem");
+    expect(items.map((item) => [...item.querySelectorAll("time ~ *")].map((part) => part.textContent))).toEqual([
+        ["edited article cennik"],
+        ["Anna", "added article cennik"],
+    ]);
+});

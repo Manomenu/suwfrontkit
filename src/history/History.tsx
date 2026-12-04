@@ -7,7 +7,7 @@ import { isAlone, pageOf } from "./pageOf.js";
 export interface HistoryEntry {
     id: string;
     at: Date | string;
-    who: string;
+    who?: string;
     what: ReactNode;
     details?: ReactNode;
     actions?: ReactNode;
@@ -38,7 +38,7 @@ function Entries({ entries, said, dates }: { entries: HistoryEntry[]; said: type
                                 <time dateTime={at.toISOString()} className="whitespace-nowrap text-muted-foreground">
                                     {dates.format(at)}
                                 </time>
-                                <span className="font-semibold">{entry.who}</span>
+                                {entry.who !== undefined && <span className="font-semibold">{entry.who}</span>}
                                 <span className="min-w-0 wrap-break-word">{entry.what}</span>
                             </div>
                             {entry.actions !== undefined && <div className="flex shrink-0 items-center gap-2">{entry.actions}</div>}
