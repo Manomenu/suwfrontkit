@@ -139,6 +139,13 @@ it("paged by the app, on its only page keeps the page controls' space but hides 
     expect(group.className).toContain("invisible");
 });
 
+it("paged by the app, with no entries on its first page says so and holds no space for page controls", () => {
+    render(<History entries={[]} total={0} page={1} onPageChange={() => undefined} />);
+
+    expect(screen.getByText("No change has been recorded yet.")).toBeDefined();
+    expect(screen.queryByRole("group", { hidden: true })).toBeNull();
+});
+
 it("a server page past the end says it is empty and still lets the reader go back", () => {
     const onPageChange = vi.fn<(page: number) => void>();
     render(<History entries={[]} total={20} page={2} onPageChange={onPageChange} />);
