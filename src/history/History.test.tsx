@@ -80,7 +80,7 @@ it("with no entries says so in the words the app gives, and names the list in th
     expect(screen.getByText("Szczegóły")).toBeDefined();
 });
 
-it("draws no pagination at all when every entry fits on one page", () => {
+it("given the whole list and no paging, draws no pagination at all when every entry fits on one page", () => {
     render(<History entries={many.slice(0, 20)} />);
 
     expect(screen.queryByRole("group", { hidden: true })).toBeNull();
@@ -126,7 +126,17 @@ it("with an unknown total, offers the next page only while the server says there
     expect(screen.getByRole("button", { name: "Next" }).hasAttribute("disabled")).toBe(false);
 
     rerender(<History entries={many.slice(0, 20)} hasNext={false} page={1} onPageChange={() => undefined} />);
-    expect(screen.queryByRole("group", { hidden: true })).toBeNull();
+    expect(screen.getByRole("button", { name: "Next", hidden: true }).hasAttribute("disabled")).toBe(true);
+});
+
+it("paged by the app, on its only page keeps the page controls' space but hides them, so a second page moves nothing", () => {
+    render(<History entries={many.slice(0, 20)} total={20} page={1} onPageChange={() => undefined} />);
+
+    expect(screen.queryByRole("group", { name: "Pages" })).toBeNull();
+    const group = screen.getByRole("group", { hidden: true });
+    expect(group.getAttribute("aria-label")).toBe("Pages");
+    expect(group.getAttribute("aria-hidden")).toBe("true");
+    expect(group.className).toContain("invisible");
 });
 
 it("a server page past the end says it is empty and still lets the reader go back", () => {
