@@ -382,7 +382,8 @@ example a button that shows a `Diff`). It fetches nothing.
 - `page` with `onPageChange` makes the paging controlled; without them it keeps the page itself. With no entries it says so
   (`labels.empty`).
 - When everything fits on one page: given the whole list, no paging is drawn; paged by the app (`page`, `total` or
-  `hasNext` passed), the controls are hidden but keep their space, so a second page moves nothing above them.
+  `hasNext` passed), the controls are hidden but keep their space, so a second page moves nothing above them. An empty
+  first page holds no such space.
 
 ## Diff
 

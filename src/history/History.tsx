@@ -107,7 +107,7 @@ export function History({
     const pagedByApp = page !== undefined || total !== undefined || hasNext !== undefined;
     return (
         <div className={cn("flex flex-col", className)}>
-            {!busy && !pagedByApp && isAlone(shown) ? (
+            {!busy && isAlone(shown) && (!pagedByApp || shown.entries.length === 0) ? (
                 list
             ) : (
                 <Paginated paging={paging} {...(labels === undefined ? {} : { labels })}>
