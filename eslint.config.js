@@ -61,6 +61,14 @@ export default defineConfig(
                             allow: { to: { element: { type: "component", captured: { name: "alert" } } } },
                         },
                         {
+                            from: { element: { type: "component", captured: { name: "codeBlock" } } },
+                            allow: { to: { element: { type: "component", captured: { name: "button" } } } },
+                        },
+                        {
+                            from: { element: { type: "component", captured: { name: "button" } } },
+                            allow: { to: { element: { type: "component", captured: { name: "tooltip" } } } },
+                        },
+                        {
                             from: { element: { type: "component", captured: { name: "dialog" } } },
                             allow: { to: { element: { type: "component", captured: { name: "button" } } } },
                         },

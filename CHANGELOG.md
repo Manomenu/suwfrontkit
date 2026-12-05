@@ -1,5 +1,12 @@
 # @maniumek/suwfrontkit
 
+## 0.17.0
+
+### Minor Changes
+
+- Menu with MenuItem: a list of actions under a button the app gives (`role="menu"`, keyboard and Escape, the focus back on the button). An item's `onSelect` runs once the menu has closed, so a Dialog it opens returns the focus to that button. A ghost or outline Button stays highlighted while the menu it opens is open, so the menu is seen to come from it.
+- CodeBlock: code in a monospace block with a copy icon in its top right corner, for an entry, a command or an address the reader pastes elsewhere. CopyButton takes `icon`: a copy icon instead of its label, which names it and shows on hover.
+
 ## 0.16.2
 
 ### Patch Changes
