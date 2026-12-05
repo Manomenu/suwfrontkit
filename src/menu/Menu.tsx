@@ -3,9 +3,7 @@ import { DropdownMenu as Primitive } from "radix-ui";
 
 type Action = () => void;
 
-const SelectContext = createContext<(action: Action) => void>((action) => {
-    action();
-});
+const SelectContext = createContext<(action: Action) => void>(() => undefined);
 
 export function Menu({ trigger, align = "start", children }: { trigger: ReactElement; align?: "start" | "end"; children: ReactNode }) {
     const opener = useRef<HTMLButtonElement>(null);
