@@ -25,6 +25,9 @@ export const Variants: Story = {
             <Button {...args} disabled>
                 Disabled
             </Button>
+            <Button {...args} variant="ghost" disabled>
+                Nothing more
+            </Button>
         </div>
     ),
 };
