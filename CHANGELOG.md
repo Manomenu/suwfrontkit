@@ -1,5 +1,11 @@
 # @maniumek/suwfrontkit
 
+## 0.17.1
+
+### Patch Changes
+
+- A disabled ghost `Button` keeps no background: its text greys out and nothing else, so a control with nowhere to go (a back arrow at the start) draws less attention than an enabled one instead of more.
+
 ## 0.17.0
 
 ### Minor Changes

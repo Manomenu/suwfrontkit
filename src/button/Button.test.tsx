@@ -25,3 +25,15 @@ it("as a child styles the element it wraps", () => {
 
     expect(screen.getByRole("link", { name: "Reports" }).className).toContain("bg-primary");
 });
+
+it("as a disabled ghost greys its text and keeps no background, so it draws less than an enabled one", () => {
+    render(
+        <Button variant="ghost" disabled>
+            Back
+        </Button>,
+    );
+
+    const classes = screen.getByRole("button", { name: "Back" }).className.split(" ");
+    expect(classes).toContain("disabled:bg-transparent");
+    expect(classes).not.toContain("disabled:bg-secondary");
+});
