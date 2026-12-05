@@ -1,5 +1,11 @@
 # @maniumek/suwfrontkit
 
+## 0.17.0
+
+### Minor Changes
+
+- Menu with MenuItem: a list of actions under a button the app gives (`role="menu"`, keyboard and Escape, the focus back on the button). An item's `onSelect` runs once the menu has closed, so a Dialog it opens returns the focus to that button.
+
 ## 0.16.2
 
 ### Patch Changes

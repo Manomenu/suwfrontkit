@@ -4,7 +4,7 @@
 shadcn-style names the apps already use (`bg-primary`, `text-muted-foreground`, `bg-info-light`), a Tailwind 4 theme,
 Inter Variable that really loads, and React 19 components: Button, Badge, Alert, Input, Textarea, Select, Label, Field,
 Legend, InfoTip, Tooltip, Table, Paper, Page with AppTitle, StickyActions, Paginated, Anchor, AppShell with NavLink and NavTree, GraphicSplit, History,
-Diff with DiffLines, Dialog, ConfirmDialog, ErrorBoundary with ErrorScreen, Spinner, ResourceList, ResourceEdit, ToggleChip,
+Diff with DiffLines, Dialog, ConfirmDialog, Menu with MenuItem, ErrorBoundary with ErrorScreen, Spinner, ResourceList, ResourceEdit, ToggleChip,
 MultiSelect, SegmentedControl, CopyButton, MistakeList, PreviousNext, UsagePanel, formatting of numbers and times on Intl, a typed API client on openapi-fetch with ApiError, a
 leave guard for unsaved changes with GuardedLink and LinkProvider, a reader of server-sent events, and, each under its own entry point,
 FlowDiagram (a workflow diagram) and createQueryClient (a TanStack Query client).
@@ -155,6 +155,11 @@ export function Companies() {
   its own between the title and the actions. `Dialog` with `closable` has a Close button (`closeLabel`) beside its title.
 - `Dialog` is a window to look at or to fill in (`role="dialog"`, closed by Escape and a click outside); `ConfirmDialog` asks one
   question with Cancel and Confirm (`role="alertdialog"`, closed only by its buttons).
+- `Menu` lists actions under a button the app gives as `trigger` (`role="menu"`, named by that button, opened by a click,
+  Enter, Space or the down arrow, walked with the arrows, closed by Escape and a click beside it, which give the focus back to
+  the button); `align="end"` lines it up with the button's right edge, as for a profile at the right of a bar. A `MenuItem`'s
+  `onSelect` runs once the menu has closed and the focus is back on the button, so a `Dialog` it opens gives the focus back
+  there too; `disabled` shows an item that does not work yet.
 - `Tooltip` shows a short explanation beside any element on hover or focus (`<Tooltip label="…"><Badge>…</Badge></Tooltip>`);
   `disabled` leaves the element alone. `InfoTip` stays the one for a help icon next to a label; its `help` is any node, such as
   a list, `onOpenChange` tells the app when it opens, for example to load that list only then, and `icon` replaces its "i",

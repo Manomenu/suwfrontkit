@@ -24,6 +24,7 @@ export { Input } from "./input/Input.js";
 export { Label } from "./label/Label.js";
 export { GuardedLink } from "./leaveGuard/GuardedLink.js";
 export { LinkProvider } from "./leaveGuard/LinkProvider.js";
+export { Menu, MenuItem } from "./menu/Menu.js";
 export { isLeaveGuardActive, mayLeave, onLeaveGuardChange, useLeaveGuard, useLeaveGuardActive } from "./leaveGuard/leaveGuard.js";
 export { MistakeList } from "./mistakeList/MistakeList.js";
 export { MultiSelect } from "./multiSelect/MultiSelect.js";
