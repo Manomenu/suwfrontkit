@@ -7,15 +7,7 @@ const SelectContext = createContext<(action: Action) => void>((action) => {
     action();
 });
 
-export function Menu({
-    trigger,
-    align = "start",
-    children,
-}: {
-    trigger: ReactElement;
-    align?: "start" | "end";
-    children: ReactNode;
-}) {
+export function Menu({ trigger, align = "start", children }: { trigger: ReactElement; align?: "start" | "end"; children: ReactNode }) {
     const opener = useRef<HTMLButtonElement>(null);
     const pending = useRef<Action | null>(null);
     return (
