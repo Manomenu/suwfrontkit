@@ -38,3 +38,18 @@ it("keeps its label when the browser refuses the clipboard", async () => {
 
     expect(screen.getByRole("button").textContent).toBe("Copy");
 });
+
+it("with icon shows a copy icon named by its label, and names itself copied once it copied", async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    clipboard(writeText);
+    render(<CopyButton icon value="npx -y mcp-remote" label="Copy the command" copiedLabel="Copied" />);
+
+    expect(screen.getByRole("button", { name: "Copy the command" }).textContent).toBe("");
+    await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: "Copy the command" }));
+        await Promise.resolve();
+    });
+
+    expect(writeText).toHaveBeenCalledWith("npx -y mcp-remote");
+    expect(screen.getByRole("button", { name: "Copied" }).textContent).toBe("");
+});

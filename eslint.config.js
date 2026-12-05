@@ -65,7 +65,7 @@ export default defineConfig(
                             allow: { to: { element: { type: "component", captured: { name: "button" } } } },
                         },
                         {
-                            from: { element: { type: "component", captured: { name: "codeBlock" } } },
+                            from: { element: { type: "component", captured: { name: "button" } } },
                             allow: { to: { element: { type: "component", captured: { name: "tooltip" } } } },
                         },
                         {

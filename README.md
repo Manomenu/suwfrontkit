@@ -189,9 +189,10 @@ export function Companies() {
   asks `mayLeave()` under a `LinkProvider`), `showUses={false}` for a kind that can refer to nothing, and English labels the app
   can replace. An empty card says so ("Nothing uses this.", "This uses nothing."). Pair it with `blockedByUsage(usage.usedBy.length)`
   for the deletion.
-- `CodeBlock` shows `code` in a block of monospace text with a copy icon in its top right corner, named `copyLabel` and, once
+- `CodeBlock` shows `code` in a block of monospace text with an icon `CopyButton` in its top right corner, named `copyLabel` and, once
   copied, `copiedLabel` (`Copied` without it), for a command, an address or an entry the reader pastes elsewhere.
 - `CopyButton` copies its `value` to the clipboard and reads `Copied` until the value changes; it takes the props of `Button`.
+  With `icon` it shows a copy icon instead of its label, which then names it and shows on hover, and a check mark once copied.
 - Choosing several values: `MultiSelect` searches a list and keeps a chosen value that is no longer offered; it takes
   `options`, `value` and `onValueChange` from the app and gives the value back in the order of the options. Give it a visible
   label with `Field` and `Label` around it. `ToggleChip` is one on/off chip; `help` explains it in a tooltip.

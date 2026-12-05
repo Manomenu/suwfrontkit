@@ -4,7 +4,7 @@
 
 ### Minor Changes
 
-- CodeBlock: code in a monospace block with a copy icon in its top right corner, for an entry, a command or an address the reader pastes elsewhere.
+- CodeBlock: code in a monospace block with a copy icon in its top right corner, for an entry, a command or an address the reader pastes elsewhere. CopyButton takes `icon`: a copy icon instead of its label, which names it and shows on hover.
 
 ## 0.17.0
 
