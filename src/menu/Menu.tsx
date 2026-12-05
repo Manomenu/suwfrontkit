@@ -26,7 +26,7 @@ export function Menu({
             <Primitive.Portal>
                 <Primitive.Content
                     align={align}
-                    sideOffset={6}
+                    sideOffset={4}
                     collisionPadding={8}
                     onCloseAutoFocus={(event) => {
                         const action = pending.current;

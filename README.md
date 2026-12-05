@@ -157,7 +157,7 @@ export function Companies() {
   question with Cancel and Confirm (`role="alertdialog"`, closed only by its buttons).
 - `Menu` lists actions under a button the app gives as `trigger` (`role="menu"`, named by that button, opened by a click,
   Enter, Space or the down arrow, walked with the arrows, closed by Escape and a click beside it, which give the focus back to
-  the button); `align="end"` lines it up with the button's right edge, as for a profile at the right of a bar. A `MenuItem`'s
+  the button, which stays highlighted while the menu is open); `align="end"` lines it up with the button's right edge, as for a profile at the right of a bar. A `MenuItem`'s
   `onSelect` runs once the menu has closed and the focus is back on the button, so a `Dialog` it opens gives the focus back
   there too; `disabled` shows an item that does not work yet.
 - `Tooltip` shows a short explanation beside any element on hover or focus (`<Tooltip label="…"><Badge>…</Badge></Tooltip>`);

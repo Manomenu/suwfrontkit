@@ -48,6 +48,7 @@ export const OpenedFromTheKeyboard: Story = {
         button.focus();
         await userEvent.keyboard("{Enter}");
         const menu = await within(document.body).findByRole("menu", { name: "Profile" });
+        await expect(button).toHaveAttribute("data-state", "open");
         await expect(within(menu).getByRole("menuitem", { name: "Connect Claude Desktop" })).toHaveFocus();
         await expect(within(menu).getByRole("menuitem", { name: "Sign out" })).toHaveAttribute("aria-disabled", "true");
     },

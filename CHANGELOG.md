@@ -4,7 +4,7 @@
 
 ### Minor Changes
 
-- Menu with MenuItem: a list of actions under a button the app gives (`role="menu"`, keyboard and Escape, the focus back on the button). An item's `onSelect` runs once the menu has closed, so a Dialog it opens returns the focus to that button.
+- Menu with MenuItem: a list of actions under a button the app gives (`role="menu"`, keyboard and Escape, the focus back on the button). An item's `onSelect` runs once the menu has closed, so a Dialog it opens returns the focus to that button. A ghost or outline Button stays highlighted while the menu it opens is open, so the menu is seen to come from it.
 
 ## 0.16.2
 
