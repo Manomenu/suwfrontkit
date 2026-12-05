@@ -1,6 +1,7 @@
-import { useState, type ComponentProps } from "react";
+import type { ComponentProps } from "react";
 
 import { Button } from "./Button.js";
+import { useCopy } from "./useCopy.js";
 
 export function CopyButton({
     value,
@@ -10,23 +11,10 @@ export function CopyButton({
     size = "sm",
     ...props
 }: Omit<ComponentProps<typeof Button>, "onClick" | "children" | "asChild"> & { value: string; label: string; copiedLabel?: string }) {
-    const [copied, setCopied] = useState<string | null>(null);
+    const { copied, copy } = useCopy(value);
     return (
-        <Button
-            type="button"
-            variant={variant}
-            size={size}
-            onClick={() => {
-                navigator.clipboard.writeText(value).then(
-                    () => {
-                        setCopied(value);
-                    },
-                    () => undefined,
-                );
-            }}
-            {...props}
-        >
-            {copied === value ? copiedLabel : label}
+        <Button type="button" variant={variant} size={size} onClick={copy} {...props}>
+            {copied ? copiedLabel : label}
         </Button>
     );
 }

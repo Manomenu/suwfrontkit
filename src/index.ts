@@ -9,6 +9,7 @@ export { Badge } from "./badge/Badge.js";
 export { Button } from "./button/Button.js";
 export { CopyButton } from "./button/CopyButton.js";
 export { cn } from "./classNames.js";
+export { CodeBlock } from "./codeBlock/CodeBlock.js";
 export { ConfirmDialog } from "./dialog/ConfirmDialog.js";
 export { Dialog } from "./dialog/Dialog.js";
 export { Diff, DiffLines, type DiffLabels, type DiffLine } from "./diff/Diff.js";

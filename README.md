@@ -5,7 +5,7 @@ shadcn-style names the apps already use (`bg-primary`, `text-muted-foreground`, 
 Inter Variable that really loads, and React 19 components: Button, Badge, Alert, Input, Textarea, Select, Label, Field,
 Legend, InfoTip, Tooltip, Table, Paper, Page with AppTitle, StickyActions, Paginated, Anchor, AppShell with NavLink and NavTree, GraphicSplit, History,
 Diff with DiffLines, Dialog, ConfirmDialog, Menu with MenuItem, ErrorBoundary with ErrorScreen, Spinner, ResourceList, ResourceEdit, ToggleChip,
-MultiSelect, SegmentedControl, CopyButton, MistakeList, PreviousNext, UsagePanel, formatting of numbers and times on Intl, a typed API client on openapi-fetch with ApiError, a
+MultiSelect, SegmentedControl, CopyButton, CodeBlock, MistakeList, PreviousNext, UsagePanel, formatting of numbers and times on Intl, a typed API client on openapi-fetch with ApiError, a
 leave guard for unsaved changes with GuardedLink and LinkProvider, a reader of server-sent events, and, each under its own entry point,
 FlowDiagram (a workflow diagram) and createQueryClient (a TanStack Query client).
 
@@ -189,6 +189,8 @@ export function Companies() {
   asks `mayLeave()` under a `LinkProvider`), `showUses={false}` for a kind that can refer to nothing, and English labels the app
   can replace. An empty card says so ("Nothing uses this.", "This uses nothing."). Pair it with `blockedByUsage(usage.usedBy.length)`
   for the deletion.
+- `CodeBlock` shows `code` in a block of monospace text with a copy icon in its top right corner, named `copyLabel` and, once
+  copied, `copiedLabel` (`Copied` without it), for a command, an address or an entry the reader pastes elsewhere.
 - `CopyButton` copies its `value` to the clipboard and reads `Copied` until the value changes; it takes the props of `Button`.
 - Choosing several values: `MultiSelect` searches a list and keeps a chosen value that is no longer offered; it takes
   `options`, `value` and `onValueChange` from the app and gives the value back in the order of the options. Give it a visible

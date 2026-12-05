@@ -1,5 +1,11 @@
 # @maniumek/suwfrontkit
 
+## 0.18.0
+
+### Minor Changes
+
+- CodeBlock: code in a monospace block with a copy icon in its top right corner, for an entry, a command or an address the reader pastes elsewhere.
+
 ## 0.17.0
 
 ### Minor Changes
