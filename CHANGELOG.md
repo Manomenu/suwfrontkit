@@ -1,5 +1,11 @@
 # @maniumek/suwfrontkit
 
+## 0.19.0
+
+### Minor Changes
+
+- Tabs: a row of tabs over one panel, for a page split into parts the reader switches between (`role="tablist"`, arrow keys, the chosen tab underlined). A tab may carry a count, shown only above zero, such as the unread threads of a company.
+
 ## 0.18.0
 
 ### Minor Changes

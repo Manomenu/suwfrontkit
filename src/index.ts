@@ -38,6 +38,7 @@ export { blockedByUsage } from "./resourceEdit/blockedByUsage.js";
 export { ResourceEdit, type Deletion } from "./resourceEdit/ResourceEdit.js";
 export { ResourceList, type ResourceColumn } from "./resourceList/ResourceList.js";
 export { SegmentedControl } from "./segmentedControl/SegmentedControl.js";
+export { Tabs } from "./tabs/Tabs.js";
 export { Select } from "./select/Select.js";
 export { readServerSentEvents, type ServerSentEvent } from "./serverSentEvents/serverSentEvents.js";
 export { Spinner } from "./spinner/Spinner.js";
