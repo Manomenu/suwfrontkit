@@ -43,6 +43,7 @@ export { readServerSentEvents, type ServerSentEvent } from "./serverSentEvents/s
 export { Spinner } from "./spinner/Spinner.js";
 export { StickyActions } from "./stickyActions/StickyActions.js";
 export { Table } from "./table/Table.js";
+export { Tabs } from "./tabs/Tabs.js";
 export { Textarea } from "./textarea/Textarea.js";
 export { ToggleChip } from "./toggleChip/ToggleChip.js";
 export { Tooltip } from "./tooltip/Tooltip.js";
