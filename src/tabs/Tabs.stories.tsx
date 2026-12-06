@@ -2,11 +2,12 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 
+import { Badge } from "../badge/Badge.js";
 import { Tabs } from "./Tabs.js";
 
 const TABS = [
     { value: "overview", label: "Overview" },
-    { value: "threads", label: "Threads", count: 2 },
+    { value: "threads", label: "Threads", aside: <Badge variant="neutral">2</Badge> },
     { value: "knowledge", label: "Knowledge" },
 ] as const;
 

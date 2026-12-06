@@ -5,8 +5,8 @@ import { Tabs } from "./Tabs.js";
 
 const TABS = [
     { value: "overview", label: "Overview" },
-    { value: "threads", label: "Threads", count: 2 },
-    { value: "knowledge", label: "Knowledge", count: 0 },
+    { value: "threads", label: "Threads", aside: <span>2</span> },
+    { value: "knowledge", label: "Knowledge" },
 ] as const;
 
 it("is a tab list named by its label, the chosen tab selected and its content in the panel it controls", () => {
@@ -22,16 +22,6 @@ it("is a tab list named by its label, the chosen tab selected and its content in
     expect(screen.getByRole("tab", { name: "Overview" }).getAttribute("aria-selected")).toBe("false");
     expect(screen.getByRole("tabpanel").textContent).toBe("Open threads");
     expect(screen.getByRole("tabpanel").id).toBe(chosen.getAttribute("aria-controls"));
-});
-
-it("shows a count only when it is above zero", () => {
-    render(
-        <Tabs label="Company" tabs={TABS} value="overview" onValueChange={vi.fn()}>
-            <p>Thesis</p>
-        </Tabs>,
-    );
-
-    expect(screen.getByRole("tab", { name: "Knowledge" })).toBeTruthy();
 });
 
 it("gives back the tab pressed", () => {
