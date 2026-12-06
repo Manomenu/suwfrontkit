@@ -23,6 +23,21 @@ export const FullWidth: Story = {
     },
 };
 
+export const WithALogo: Story = {
+    args: {
+        title: "Axon Enterprise",
+        titleLead: (
+            <span
+                aria-hidden
+                className="flex size-7 items-center justify-center rounded-md bg-primary-light text-sm font-bold text-primary-light-foreground"
+            >
+                A
+            </span>
+        ),
+        titleAside: <Badge variant="neutral">AXON</Badge>,
+    },
+};
+
 export const ReadingWidth: Story = {
     args: { title: "Thesis: ASML", width: "reading", children: <p>{text}</p> },
 };

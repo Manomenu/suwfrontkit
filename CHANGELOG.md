@@ -1,5 +1,11 @@
 # @maniumek/suwfrontkit
 
+## 0.18.0
+
+### Minor Changes
+
+- Page takes `titleLead`, what stands just before the title, such as the logo of the thing the page is about.
+
 ## 0.17.1
 
 ### Patch Changes

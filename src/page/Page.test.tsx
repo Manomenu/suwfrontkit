@@ -13,6 +13,14 @@ it("fills the width by default, with the title, what stands beside it and the ac
     expect(title.closest("[data-width]")?.className).not.toContain("max-w-reading");
 });
 
+it("puts what leads the title just before it, such as a logo", () => {
+    render(<Page title="Axon Enterprise" titleLead={<img alt="" src="axon.png" />} titleAside={<span>AXON</span>} />);
+
+    const title = screen.getByRole("heading", { name: "Axon Enterprise", level: 1 });
+    expect(title.previousElementSibling?.tagName).toBe("IMG");
+    expect(title.nextSibling?.textContent).toBe("AXON");
+});
+
 it("keeps text at a readable width when asked", () => {
     render(<Page title="Thesis" width="reading" />);
 
