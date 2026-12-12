@@ -53,3 +53,32 @@ export const MovesWithTheArrowKeys: Story = {
         await expect(canvas.getByRole("tab", { name: "Threads 2" })).toHaveAttribute("aria-selected", "true");
     },
 };
+
+function NewCompany() {
+    return (
+        <div className="w-[640px]">
+            <Tabs
+                label="Company"
+                tabs={[
+                    { value: "overview", label: "Overview" },
+                    { value: "threads", label: "Threads", disabled: true },
+                    { value: "knowledge", label: "Knowledge", disabled: true },
+                ]}
+                value="overview"
+                onValueChange={() => undefined}
+            >
+                <p className="text-sm">Nothing is researched yet: a tab with nothing to show keeps its place, greyed out.</p>
+            </Tabs>
+        </div>
+    );
+}
+
+export const GreysOutATabWithNothingToShow: Story = {
+    render: () => <NewCompany />,
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        await userEvent.click(canvas.getByRole("tab", { name: "Threads" }));
+        await expect(canvas.getByRole("tab", { name: "Threads" })).toBeDisabled();
+        await expect(canvas.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
+    },
+};

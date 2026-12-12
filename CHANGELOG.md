@@ -1,5 +1,11 @@
 # @maniumek/suwfrontkit
 
+## 0.20.0
+
+### Minor Changes
+
+- `Tabs` takes `disabled` on a tab: a tab with nothing to show yet is greyed out and cannot be chosen, by pointer or arrow keys, while it keeps its place in the row, so the row does not move when its content appears.
+
 ## 0.19.0
 
 ### Minor Changes
