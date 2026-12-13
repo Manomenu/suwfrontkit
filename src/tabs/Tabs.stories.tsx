@@ -54,20 +54,18 @@ export const MovesWithTheArrowKeys: Story = {
     },
 };
 
+const NEW_COMPANY_TABS = [
+    { value: "overview", label: "Overview" },
+    { value: "threads", label: "Threads", disabled: true },
+    { value: "knowledge", label: "Knowledge" },
+] as const;
+
 function NewCompany() {
+    const [tab, setTab] = useState<Tab>("overview");
     return (
         <div className="w-[640px]">
-            <Tabs
-                label="Company"
-                tabs={[
-                    { value: "overview", label: "Overview" },
-                    { value: "threads", label: "Threads", disabled: true },
-                    { value: "knowledge", label: "Knowledge", disabled: true },
-                ]}
-                value="overview"
-                onValueChange={() => undefined}
-            >
-                <p className="text-sm">Nothing is researched yet: a tab with nothing to show keeps its place, greyed out.</p>
+            <Tabs label="Company" tabs={NEW_COMPANY_TABS} value={tab} onValueChange={setTab}>
+                <p className="text-sm">{CONTENT[tab]}</p>
             </Tabs>
         </div>
     );
