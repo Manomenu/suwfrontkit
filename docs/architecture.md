@@ -12,8 +12,8 @@ lines: a new top-level folder needs its line here, a deleted one loses it.
 - `.storybook/` — Storybook for React and Vite: the stories of `src/`, the a11y addon failing a story test on any violation, and the CSS that loads Tailwind with the theme.
 - `.changeset/` — the changesets config (public access, base branch `master`, only `src/` needs a changeset); a changeset is versioned in its branch, so none waits here on `master`.
 - `.github/` — `workflows/ci.yml`: suwgate's reusable gate on every push and pull request, then on `master` its release workflow (publishes the version a merge brought) and the publish job, kept here for npm trusted publishing.
-- `.claude/` — the committed Claude Code settings: the Stop hook runs `suwgate hook stop` (the quick gate), the PreToolUse hooks `suwgate hook guard-edit` (protects generated files and the gate) and `suwgate hook guard-pr` (refuses a push or pull request without a ship record).
-- `.githooks/` — `pre-commit` runs `suwgate hook pre-commit` (gitleaks on what is being committed, then the quick gate), `pre-push` runs `suwgate hook pre-push` (refuses a push without a ship record); `just sync` enables them.
+- `.claude/` — the Stop hook runs `suwgate hook stop` (the quick gate), the PreToolUse hooks `suwgate hook guard-edit` (protects the generated files, flags the gate and `src/` on one branch) and `suwgate hook guard-pr` (no push or pull request without a ship record).
+- `.githooks/` — `pre-commit` runs `suwgate hook pre-commit` (gitleaks on what is being committed, Prettier on the fully staged files, then the quick gate), `pre-push` runs `suwgate hook pre-push` (refuses a push without a ship record); `just sync` enables them.
 - `.vscode/` — the editor's glue, shared: recommended extensions, formatter per language, file nesting, debug launch, tasks that call the gate. No style rules (they live in `.editorconfig` and `prettier.config.js`, so every editor agrees).
 - `docs/` — documentation for people working on the repo: this map, `development.md`, the specs in `visual/spec/` (their acceptance criteria live as guardrails, see AGENTS.md), drafts of specs ahead of their feature in `draft/spec/`, decisions above one component in `adr/`.
 
@@ -49,7 +49,7 @@ has stays here:
 
 - the `palette` step (`steps.add`): `palette.css` equals what the installed `@catppuccin/palette` gives;
 - the `library-guards` step (`steps.add`): `gate/guards/`, the Vitest project `gate`: every component folder is exported (from
-  `src/index.ts` or its own entry point) and has a story and a test; the main entry point and `theme.css` reach no optional peer, so
+  `src/index.ts` or its own entry point) and has a story and a test; no two files differ only in the case of their names; the main entry point and `theme.css` reach no optional peer, so
   React Flow stays behind the diagram's own entry point;
 - the consumer app in `gate/consumer/`, which the `consumer-app` step builds with the packed tarball: the built CSS holds the
   components' utilities, the theme and Inter; in Chromium the components are styled, Inter is served from the app's own origin, the
@@ -58,8 +58,9 @@ has stays here:
 - the component boundaries and the browser-storage rule of `eslint.config.js`, on top of suwgate's strict preset;
 - the kind of guardrail `gate test (vitest)` in `criteria.json`, on top of the library profile's kinds.
 
-The edit hook refuses an agent's edit of `gate/`, the visual tests and every config of the gate (`settings.hooks` in
-`suwgate.yml` adds the library's files to suwgate's list), of the generated palette and of the recorded screenshots.
+A change of `gate/`, the visual tests or a config of the gate is a pull request of its own, never with `src/`: the
+`gate-changes` guard refuses a branch with both (`settings.gate-changes` in `suwgate.yml` adds the library's files to suwgate's
+list). The edit hook refuses an agent's edit of the lockfile, of the generated palette and of the recorded screenshots.
 What suwgate checks, step by step and guard by guard, is in its README.
 
 ## Lint rules of the library
