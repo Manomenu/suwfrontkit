@@ -16,7 +16,7 @@ jobs:
       contents: read
       statuses: write
       pull-requests: read
-    uses: Manomenu/suwgate/.github/workflows/gate.yml@6d4f2aa4e1157d2df40bfc977978c0a2e3e61bd7
+    uses: Manomenu/suwgate/.github/workflows/gate.yml@58a9f4ea45e045d6b5227fcab266150f6c91cebd
     with:
       browser: chromium
 
@@ -25,7 +25,7 @@ jobs:
       contents: read
       statuses: write
       pull-requests: read
-    uses: Manomenu/suwgate/.github/workflows/gate.yml@6d4f2aa4e1157d2df40bfc977978c0a2e3e61bd7
+    uses: Manomenu/suwgate/.github/workflows/gate.yml@58a9f4ea45e045d6b5227fcab266150f6c91cebd
     with:
       consumer: Manomenu/solid-dotnet-app-tpl
       working-directory: Myapp.Web
@@ -37,7 +37,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: Manomenu/suwgate/.github/workflows/release-npm.yml@6d4f2aa4e1157d2df40bfc977978c0a2e3e61bd7
+    uses: Manomenu/suwgate/.github/workflows/release-npm.yml@58a9f4ea45e045d6b5227fcab266150f6c91cebd
     secrets:
       release-app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
