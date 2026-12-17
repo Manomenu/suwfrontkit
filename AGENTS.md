@@ -26,8 +26,6 @@ This repository is a published library: `@maniumek/suwfrontkit` on npmjs.com. It
 
 - The library grows only when an app needs it.
 - Desktop only (16:9 and 21:9 screens), dark only (Catppuccin Mocha): no mobile breakpoints, no light theme.
-- A component is a folder of `src/` with the component, its story and its test, exported from `src/index.ts`.
-- Colours come from the theme's tokens, never from a value written in a component.
 - Stories say what a comment would, besides names, types and tests; a reason may also go into a story.
 - Names are in technical English.
 
