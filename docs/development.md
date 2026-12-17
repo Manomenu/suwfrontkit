@@ -83,18 +83,20 @@ which `criteria.json` adds:
 
 ## Claude Code hooks
 
-`.claude/settings.json` runs `suwgate hook stop` when Claude stops: the quick gate, which blocks the stop while it fails. It
-has a budget of 20 seconds and fails above it (`SUWGATE_QUICK_LIMIT=<seconds>` raises it on a machine that is slow across the
-board), and it is not run again while nothing changed since it last passed. It costs what the change costs: the repository
-guards, the palette and the library's guards, plus tsc, eslint and shellcheck only for what differs from where the branch left
-`master`. No browser; the tests that prove acceptance criteria run only in the full gate.
+`.claude/settings.json` runs `suwgate hook stop` when Claude stops after a turn that left uncommitted changes: the quick gate,
+which blocks the stop while it fails, unless these files already passed it. Over its budget of 20 seconds it warns and stays
+green (`SUWGATE_QUICK_LIMIT=<seconds>` sets the budget on a machine that is slow across the board). It costs what the change
+costs: the repository guards, the palette and the library's guards, plus tsc, eslint and shellcheck only for what differs from
+where the branch left `master`. No browser; the tests that prove acceptance criteria run only in the full gate.
 
-`suwgate hook guard-edit` refuses an agent's edit of the gate, the lint, type, test and release configs, `gate/` and the
-visual tests (`ALLOW_GATE_EDIT=1 claude` lifts it for one session), of the lockfile, of the generated palette and of the
-recorded screenshots, each with the command that regenerates it. It guards only this project's files.
+`suwgate hook guard-edit` refuses an agent's edit of the lockfile, of the generated palette and of the recorded screenshots,
+each with the command that regenerates it. It lets the agent edit the gate (`suwgate.yml`, the lint, type, test and release
+configs, the CI workflows, the hooks, `gate/` and the visual tests) and says so when the edit puts the gate and `src/` on one
+branch: the `gate-changes` guard refuses such a branch, so a change of the gate is a pull request of its own. It guards only this
+project's files.
 
 `.githooks/pre-commit` runs `suwgate hook pre-commit`: gitleaks on what is being committed (a secret found after the push is
-already on GitHub and in every clone), then the quick gate.
+already on GitHub and in every clone), Prettier on the fully staged files (staged again), then the quick gate.
 
 `.githooks/pre-push` runs `suwgate hook pre-push`, and the Bash PreToolUse hook `suwgate hook guard-pr` an agent's `git push` and
 `gh pr create`: both refuse a commit without a ship record. `pnpm exec suwgate ship` writes it after every step of the gate but the

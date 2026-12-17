@@ -13,8 +13,9 @@ steps:
 settings:
   no-raw-colors:
     folders: [src]
+  gate-changes:
+    files: [gate/**, visual/*.visual.ts, visual/storybook.ts]
   hooks:
-    protected: [gate/**, visual/*.visual.ts, visual/storybook.ts]
     generated:
       - path: src/theme/palette.css
         command: just palette
