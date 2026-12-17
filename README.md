@@ -5,7 +5,7 @@ shadcn-style names the apps already use (`bg-primary`, `text-muted-foreground`, 
 Inter Variable that really loads, and React 19 components: Button, Badge, Alert, Input, Textarea, Select, Label, Field,
 Legend, InfoTip, Tooltip, Table, Paper, Page with AppTitle, StickyActions, Paginated, Anchor, AppShell with NavLink and NavTree, GraphicSplit, History,
 Diff with DiffLines, Dialog, ConfirmDialog, Menu with MenuItem, ErrorBoundary with ErrorScreen, Spinner, ResourceList, ResourceEdit, ToggleChip,
-MultiSelect, SegmentedControl, CopyButton, CodeBlock, MistakeList, PreviousNext, UsagePanel, formatting of numbers and times on Intl, a typed API client on openapi-fetch with ApiError, a
+MultiSelect, SegmentedControl, Tabs, CopyButton, CodeBlock, MistakeList, PreviousNext, UsagePanel, formatting of numbers and times on Intl, a typed API client on openapi-fetch with ApiError, a
 leave guard for unsaved changes with GuardedLink and LinkProvider, a reader of server-sent events, and, each under its own entry point,
 FlowDiagram (a workflow diagram) and createQueryClient (a TanStack Query client).
 
