@@ -34,7 +34,11 @@ export function useLeaveGuard(active: boolean, message: string = DISCARD_QUESTIO
             window.removeEventListener("beforeunload", warn);
         };
     }, [active, message]);
-    useSyncExternalStore(guard, isLeaveGuardActive, () => false);
+    useSyncExternalStore(guard, unchanging, unchanging);
+}
+
+function unchanging(): null {
+    return null;
 }
 
 export function useLeaveGuardActive(): boolean {

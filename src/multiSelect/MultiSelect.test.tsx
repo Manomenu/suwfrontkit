@@ -74,11 +74,14 @@ describe("MultiSelect", () => {
         expect(document.getElementById(combobox().getAttribute("aria-activedescendant") ?? "")?.textContent).toBe("Billing");
     });
 
-    it("scrolls the active option into view", () => {
+    it("scrolls only the active option into view", () => {
         render(<Tags initial={[]} />);
-        fireEvent.keyDown(combobox(), { key: "ArrowUp" });
+        fireEvent.keyDown(combobox(), { key: "ArrowDown" });
 
-        expect(scrollIntoView.mock.contexts.at(-1)).toBe(screen.getByRole("option", { name: "Smoke test" }));
+        const billing = screen.getByRole("option", { name: "Billing" });
+        expect(scrollIntoView.mock.contexts.length).toBeGreaterThan(0);
+        expect(scrollIntoView.mock.contexts.every((scrolled) => scrolled === billing)).toBe(true);
+        expect(scrollIntoView).toHaveBeenLastCalledWith({ block: "nearest" });
     });
 
     it("toggles an option with Enter or a click, keeps the list open and returns the value in the order of the options", () => {
