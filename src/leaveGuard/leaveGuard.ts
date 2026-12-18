@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 const DISCARD_QUESTION = "Discard the changes you have not saved?";
 
@@ -22,8 +22,8 @@ export function isLeaveGuardActive(): boolean {
 }
 
 export function useLeaveGuard(active: boolean, message: string = DISCARD_QUESTION) {
-    useEffect(() => {
-        if (!active) return;
+    const guard = useCallback(() => {
+        if (!active) return () => undefined;
         const warn = (event: BeforeUnloadEvent) => {
             event.preventDefault();
         };
@@ -34,6 +34,11 @@ export function useLeaveGuard(active: boolean, message: string = DISCARD_QUESTIO
             window.removeEventListener("beforeunload", warn);
         };
     }, [active, message]);
+    useSyncExternalStore(guard, unchanging, unchanging);
+}
+
+function unchanging(): null {
+    return null;
 }
 
 export function useLeaveGuardActive(): boolean {

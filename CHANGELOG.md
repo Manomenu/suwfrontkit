@@ -1,5 +1,11 @@
 # @maniumek/suwfrontkit
 
+## 0.20.1
+
+### Patch Changes
+
+- The kit uses no React effect hook: `useLeaveGuard` registers through `useSyncExternalStore`, `FlowDiagram` scrolls to the focused node and `MultiSelect` to the active option from a ref callback. Behaviour and API unchanged.
+
 ## 0.20.0
 
 ### Minor Changes

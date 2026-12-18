@@ -1,4 +1,5 @@
 import { act, render, renderHook, screen } from "@testing-library/react";
+import { Profiler } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { isLeaveGuardActive, mayLeave, onLeaveGuardChange, useLeaveGuard, useLeaveGuardActive } from "./leaveGuard.js";
@@ -109,4 +110,25 @@ it("tells code outside React whether a guard is on, and calls back each time it 
 
     expect(changes).toEqual([true, false]);
     expect(isLeaveGuardActive()).toBe(false);
+});
+
+it("turns on without rendering the guarded form again", () => {
+    function Guarded({ dirty }: { dirty: boolean }) {
+        useLeaveGuard(dirty);
+        return null;
+    }
+    const committed = vi.fn();
+    const shown = (dirty: boolean) => (
+        <Profiler id="form" onRender={committed}>
+            <Guarded dirty={dirty} />
+        </Profiler>
+    );
+    const { rerender, unmount } = render(shown(false));
+    committed.mockClear();
+
+    rerender(shown(true));
+
+    expect(committed).toHaveBeenCalledTimes(1);
+    expect(isLeaveGuardActive()).toBe(true);
+    unmount();
 });

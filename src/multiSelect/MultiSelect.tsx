@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 
 import { Badge } from "../badge/Badge.js";
 import { Button } from "../button/Button.js";
@@ -45,10 +45,6 @@ export function MultiSelect({
     const expanded = shown.length > 0;
     const optionId = (choice: string) => `${listId}-${String(choices.findIndex((each) => each.value === choice))}`;
     const activeShown = expanded && shown.some((choice) => choice.value === active) ? active : null;
-
-    useEffect(() => {
-        if (activeShown !== null) document.getElementById(optionId(activeShown))?.scrollIntoView({ block: "nearest" });
-    });
 
     const change = (next: string[]) => {
         onValueChange(next);
@@ -193,6 +189,13 @@ export function MultiSelect({
                             id={optionId(choice.value)}
                             role="option"
                             aria-selected={selected}
+                            ref={
+                                choice.value === activeShown
+                                    ? (option: HTMLLIElement | null) => {
+                                          option?.scrollIntoView({ block: "nearest" });
+                                      }
+                                    : undefined
+                            }
                             data-active={choice.value === activeShown || undefined}
                             onMouseDown={(event) => {
                                 event.preventDefault();

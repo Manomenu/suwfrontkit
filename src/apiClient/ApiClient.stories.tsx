@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, use } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
@@ -27,18 +27,26 @@ const api = createApi<paths>({
         ),
 });
 
-function DeleteRefused() {
-    const [refusal, setRefusal] = useState<ApiError | null>(null);
-    useEffect(() => {
-        dataOf(api.DELETE("/api/companies/{ticker}", { params: { path: { ticker: "ASML" } } })).catch((error: unknown) => {
-            if (error instanceof ApiError) setRefusal(error);
-        });
-    }, []);
-    if (refusal === null) return <p className="text-muted-foreground">Deleting…</p>;
+const refusal = dataOf(api.DELETE("/api/companies/{ticker}", { params: { path: { ticker: "ASML" } } })).then(
+    () => null,
+    (error: unknown) => (error instanceof ApiError ? error : null),
+);
+
+function Refusal() {
+    const refused = use(refusal);
+    if (refused === null) return null;
     return (
         <Alert variant="destructive">
-            {refusal.message} ({refusal.status})
+            {refused.message} ({refused.status})
         </Alert>
+    );
+}
+
+function DeleteRefused() {
+    return (
+        <Suspense fallback={<p className="text-muted-foreground">Deleting…</p>}>
+            <Refusal />
+        </Suspense>
     );
 }
 
