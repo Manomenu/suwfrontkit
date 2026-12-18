@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
@@ -25,22 +25,35 @@ function reply(): ReadableStream<Uint8Array> {
     });
 }
 
+interface Shown {
+    text: string;
+    words: number | null;
+}
+
+function streamed(stream: () => ReadableStream<Uint8Array>) {
+    let shown: Shown = { text: "", words: null };
+    return {
+        subscribe: (changed: () => void) => {
+            const run = { stopped: false };
+            void (async () => {
+                for await (const event of readServerSentEvents<ReplyEvents>(stream())) {
+                    if (run.stopped) return;
+                    shown =
+                        event.name === "part" ? { ...shown, text: shown.text + event.data.text } : { ...shown, words: event.data.words };
+                    changed();
+                }
+            })();
+            return () => {
+                run.stopped = true;
+            };
+        },
+        snapshot: () => shown,
+    };
+}
+
 function StreamedReply() {
-    const [text, setText] = useState("");
-    const [words, setWords] = useState<number | null>(null);
-    useEffect(() => {
-        const run = { stopped: false };
-        void (async () => {
-            for await (const event of readServerSentEvents<ReplyEvents>(reply())) {
-                if (run.stopped) return;
-                if (event.name === "part") setText((shown) => shown + event.data.text);
-                else setWords(event.data.words);
-            }
-        })();
-        return () => {
-            run.stopped = true;
-        };
-    }, []);
+    const [reading] = useState(() => streamed(reply));
+    const { text, words } = useSyncExternalStore(reading.subscribe, reading.snapshot);
     return (
         <Paper className="flex max-w-reading flex-col gap-2">
             <p>{text}</p>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useMemo, type CSSProperties, type ReactNode } from "react";
 import {
     BaseEdge,
     EdgeLabelRenderer,
@@ -159,14 +159,19 @@ export function FlowDiagram({
     );
     const steps = useMemo(() => stepsOf(nodes, layout.boxes, selectedId, onNodeClick), [nodes, layout, selectedId, onNodeClick]);
     const lines = useMemo(() => linesOf(edges), [edges]);
-    const frame = useRef<HTMLDivElement>(null);
-    const focused = layout.boxes.find((box) => box.id === focusId);
-    useEffect(() => {
-        const shown = frame.current;
-        if (shown === null || focused === undefined) return;
-        shown.scrollLeft = scrolledToShow(focused.x, focused.width, shown.scrollLeft, shown.clientWidth);
-        shown.scrollTop = Math.max(0, focused.y + focused.height / 2 - shown.clientHeight / 2);
-    }, [focused, focusRequest]);
+    const focus = useMemo(
+        () => ({ box: layout.boxes.find((box) => box.id === focusId), request: focusRequest }),
+        [layout, focusId, focusRequest],
+    );
+    const frame = useCallback(
+        (shown: HTMLDivElement | null) => {
+            const focused = focus.box;
+            if (shown === null || focused === undefined) return;
+            shown.scrollLeft = scrolledToShow(focused.x, focused.width, shown.scrollLeft, shown.clientWidth);
+            shown.scrollTop = Math.max(0, focused.y + focused.height / 2 - shown.clientHeight / 2);
+        },
+        [focus],
+    );
     return (
         <div
             ref={frame}

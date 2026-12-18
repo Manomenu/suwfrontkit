@@ -29,8 +29,11 @@ function combobox() {
     return screen.getByRole("combobox", { name: "Tags" });
 }
 
+const scrollIntoView = vi.fn();
+
 beforeEach(() => {
-    Element.prototype.scrollIntoView = vi.fn();
+    scrollIntoView.mockClear();
+    Element.prototype.scrollIntoView = scrollIntoView;
 });
 
 describe("MultiSelect", () => {
@@ -69,6 +72,13 @@ describe("MultiSelect", () => {
         expect(document.getElementById(combobox().getAttribute("aria-activedescendant") ?? "")?.textContent).toBe("Smoke test");
         fireEvent.keyDown(combobox(), { key: "ArrowDown" });
         expect(document.getElementById(combobox().getAttribute("aria-activedescendant") ?? "")?.textContent).toBe("Billing");
+    });
+
+    it("scrolls the active option into view", () => {
+        render(<Tags initial={[]} />);
+        fireEvent.keyDown(combobox(), { key: "ArrowUp" });
+
+        expect(scrollIntoView.mock.contexts.at(-1)).toBe(screen.getByRole("option", { name: "Smoke test" }));
     });
 
     it("toggles an option with Enter or a click, keeps the list open and returns the value in the order of the options", () => {
