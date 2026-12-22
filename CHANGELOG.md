@@ -1,5 +1,11 @@
 # @maniumek/suwfrontkit
 
+## 0.21.0
+
+### Minor Changes
+
+- `Dialog` takes `titleLead`, shown just before its title, like `Page`: a window can start with the icon of the button that opened it.
+
 ## 0.20.1
 
 ### Patch Changes

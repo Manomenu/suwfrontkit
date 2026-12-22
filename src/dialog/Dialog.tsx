@@ -39,6 +39,7 @@ export function Dialog({
     open,
     onOpenChange,
     title,
+    titleLead,
     description,
     actions,
     width = "default",
@@ -49,6 +50,7 @@ export function Dialog({
     open: boolean;
     onOpenChange: (open: boolean) => void;
     title: string;
+    titleLead?: ReactNode;
     description?: ReactNode;
     actions?: ReactNode;
     width?: DialogWidth;
@@ -68,6 +70,7 @@ export function Dialog({
                 >
                     <Paper className={contentClassName(width)}>
                         <div className="flex items-start gap-2">
+                            {titleLead !== undefined && <span className="flex h-7 shrink-0 items-center">{titleLead}</span>}
                             <Primitive.Title className={cn(titleClassName, "min-w-0 flex-1")}>{title}</Primitive.Title>
                             {closable && <CloseButton label={closeLabel} />}
                         </div>
