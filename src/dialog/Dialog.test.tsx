@@ -111,3 +111,17 @@ it("without closable has no Close button", () => {
 
     expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
 });
+
+it("puts what leads the title just before it, outside the name of the dialog", () => {
+    render(<Dialog open onOpenChange={vi.fn()} title="Rename" titleLead={<svg role="img" aria-label="Pencil" />} />);
+
+    const title = screen.getByRole("heading", { name: "Rename" });
+    expect(title.previousElementSibling?.contains(screen.getByRole("img", { name: "Pencil" }))).toBe(true);
+    expect(screen.getByRole("dialog", { name: "Rename" })).toBeTruthy();
+});
+
+it("without a lead starts with the title", () => {
+    render(<Dialog open onOpenChange={vi.fn()} title="Rename" />);
+
+    expect(screen.getByRole("heading", { name: "Rename" }).previousElementSibling).toBeNull();
+});
