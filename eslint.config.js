@@ -153,6 +153,10 @@ export default defineConfig(
                             allow: { to: { element: { type: "component", captured: { name: "apiClient" } } } },
                         },
                         {
+                            from: { element: { type: "component", captured: { name: "tabs" } } },
+                            allow: { to: { element: { type: "component", captured: { name: "tooltip" } } } },
+                        },
+                        {
                             from: { element: { type: "component", captured: { name: "toggleChip" } } },
                             allow: { to: { element: { type: "component", captured: { name: "tooltip" } } } },
                         },
