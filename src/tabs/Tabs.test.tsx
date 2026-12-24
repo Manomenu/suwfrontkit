@@ -44,7 +44,7 @@ it("keeps a disabled tab in its place in the row, disabled, skipped by the arrow
             label="Company"
             tabs={[
                 { value: "overview", label: "Overview" },
-                { value: "threads", label: "Threads", disabled: true },
+                { value: "threads", label: "Threads", disabledBecause: "No threads yet." },
                 { value: "knowledge", label: "Knowledge" },
             ]}
             value="overview"
@@ -71,4 +71,26 @@ it("keeps a disabled tab in its place in the row, disabled, skipped by the arrow
     await waitFor(() => {
         expect(document.activeElement).toBe(screen.getByRole("tab", { name: "Knowledge" }));
     });
+});
+
+it("says why a disabled tab is disabled when the pointer rests on it, and nothing on the others", async () => {
+    render(
+        <Tabs
+            label="Company"
+            tabs={[
+                { value: "overview", label: "Overview" },
+                { value: "threads", label: "Threads", disabledBecause: "No threads yet." },
+            ]}
+            value="overview"
+            onValueChange={vi.fn()}
+        >
+            <p>Thesis</p>
+        </Tabs>,
+    );
+
+    fireEvent.pointerMove(screen.getByRole("tab", { name: "Overview" }));
+    expect(screen.queryByRole("tooltip")).toBeNull();
+
+    fireEvent.pointerMove(screen.getByRole("tab", { name: "Threads" }));
+    expect((await screen.findByRole("tooltip")).textContent).toBe("No threads yet.");
 });

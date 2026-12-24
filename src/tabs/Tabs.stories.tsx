@@ -56,7 +56,7 @@ export const MovesWithTheArrowKeys: Story = {
 
 const NEW_COMPANY_TABS = [
     { value: "overview", label: "Overview" },
-    { value: "threads", label: "Threads", disabled: true },
+    { value: "threads", label: "Threads", disabledBecause: "No threads yet." },
     { value: "knowledge", label: "Knowledge" },
 ] as const;
 
@@ -75,8 +75,9 @@ export const GreysOutATabWithNothingToShow: Story = {
     render: () => <NewCompany />,
     play: async ({ canvasElement }) => {
         const canvas = within(canvasElement);
-        await userEvent.click(canvas.getByRole("tab", { name: "Threads" }));
-        await expect(canvas.getByRole("tab", { name: "Threads" })).toBeDisabled();
+        const threads = canvas.getByRole("tab", { name: "Threads" });
+        await expect(threads).toBeDisabled();
+        await expect(getComputedStyle(threads).pointerEvents).toBe("none");
         await expect(canvas.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
     },
 };
