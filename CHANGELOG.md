@@ -4,7 +4,7 @@
 
 ### Minor Changes
 
-- `Tabs` takes `disabledBecause` on a tab instead of `disabled`: the sentence greys the tab out and shows when the pointer rests on it, so no tab is ever grey without saying why. Replace `disabled: empty` with `disabledBecause: empty ? "why it is empty" : undefined`.
+- `Tabs` takes `disabledBecause` on a tab instead of `disabled`: the sentence greys the tab out and shows when the pointer or the keyboard focus rests on it (the arrow keys no longer skip it), so no tab is ever grey without saying why. Replace `disabled: empty` with `disabledBecause: empty ? "why it is empty" : undefined`.
 
 ## 0.21.0
 

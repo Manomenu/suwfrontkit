@@ -1,7 +1,6 @@
 import { Tabs as RadixTabs } from "radix-ui";
 import type { ReactNode } from "react";
 
-import { cn } from "../classNames.js";
 import { Tooltip } from "../tooltip/Tooltip.js";
 
 export function Tabs<Value extends string>({
@@ -22,23 +21,21 @@ export function Tabs<Value extends string>({
             value={value}
             onValueChange={(next) => {
                 const chosen = tabs.find((tab) => tab.value === next);
-                if (chosen !== undefined) onValueChange(chosen.value);
+                if (chosen !== undefined && chosen.disabledBecause === undefined) onValueChange(chosen.value);
             }}
             className="flex flex-col gap-4"
         >
             <RadixTabs.List aria-label={label} className="flex gap-6 border-b border-border">
                 {tabs.map(({ disabledBecause, ...tab }) => (
                     <Tooltip key={tab.value} label={disabledBecause} side="bottom" disabled={disabledBecause === undefined}>
-                        <span className={cn("-mb-px flex", disabledBecause !== undefined && "cursor-not-allowed")}>
-                            <RadixTabs.Trigger
-                                value={tab.value}
-                                disabled={disabledBecause !== undefined}
-                                className="flex cursor-pointer items-center gap-2 border-b-2 border-transparent px-1 pb-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-[disabled]:pointer-events-none data-[disabled]:text-placeholder data-[state=active]:border-primary data-[state=active]:text-foreground"
-                            >
-                                {tab.label}
-                                {tab.aside}
-                            </RadixTabs.Trigger>
-                        </span>
+                        <RadixTabs.Trigger
+                            value={tab.value}
+                            aria-disabled={disabledBecause !== undefined}
+                            className="-mb-px flex cursor-pointer items-center gap-2 border-b-2 border-transparent px-1 pb-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-disabled:cursor-not-allowed aria-disabled:text-placeholder aria-disabled:hover:text-placeholder data-[state=active]:border-primary data-[state=active]:text-foreground"
+                        >
+                            {tab.label}
+                            {tab.aside}
+                        </RadixTabs.Trigger>
                     </Tooltip>
                 ))}
             </RadixTabs.List>

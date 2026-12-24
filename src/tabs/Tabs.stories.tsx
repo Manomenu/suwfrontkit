@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, screen, userEvent, within } from "storybook/test";
 
 import { Badge } from "../badge/Badge.js";
 import { Tabs } from "./Tabs.js";
@@ -75,9 +75,16 @@ export const GreysOutATabWithNothingToShow: Story = {
     render: () => <NewCompany />,
     play: async ({ canvasElement }) => {
         const canvas = within(canvasElement);
-        const threads = canvas.getByRole("tab", { name: "Threads" });
-        await expect(threads).toBeDisabled();
-        await expect(getComputedStyle(threads).pointerEvents).toBe("none");
+        await userEvent.click(canvas.getByRole("tab", { name: "Threads" }));
+        await expect(canvas.getByRole("tab", { name: "Threads" })).toHaveAttribute("aria-disabled", "true");
         await expect(canvas.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
+    },
+};
+
+export const SaysWhyATabIsGrey: Story = {
+    render: () => <NewCompany />,
+    play: async ({ canvasElement }) => {
+        await userEvent.hover(within(canvasElement).getByRole("tab", { name: "Threads" }));
+        await expect(await screen.findByRole("tooltip")).toHaveTextContent("No threads yet.");
     },
 };
