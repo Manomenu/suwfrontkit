@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, screen, userEvent, within } from "storybook/test";
 
 import { Badge } from "../badge/Badge.js";
 import { Tabs } from "./Tabs.js";
@@ -56,7 +56,7 @@ export const MovesWithTheArrowKeys: Story = {
 
 const NEW_COMPANY_TABS = [
     { value: "overview", label: "Overview" },
-    { value: "threads", label: "Threads", disabled: true },
+    { value: "threads", label: "Threads", disabledBecause: "No threads yet." },
     { value: "knowledge", label: "Knowledge" },
 ] as const;
 
@@ -76,7 +76,30 @@ export const GreysOutATabWithNothingToShow: Story = {
     play: async ({ canvasElement }) => {
         const canvas = within(canvasElement);
         await userEvent.click(canvas.getByRole("tab", { name: "Threads" }));
-        await expect(canvas.getByRole("tab", { name: "Threads" })).toBeDisabled();
+        await expect(canvas.getByRole("tab", { name: "Threads" })).toHaveAttribute("aria-disabled", "true");
         await expect(canvas.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
+    },
+};
+
+export const SaysWhyATabIsGrey: Story = {
+    render: () => <NewCompany />,
+    play: async ({ canvasElement }) => {
+        await userEvent.hover(within(canvasElement).getByRole("tab", { name: "Threads" }));
+        await expect(await screen.findByRole("tooltip")).toHaveTextContent("No threads yet.");
+    },
+};
+
+export const KeepsTheLookOfTheOpenTabWhenItIsGrey: Story = {
+    render: () => (
+        <Tabs label="Company" tabs={NEW_COMPANY_TABS} value="threads" onValueChange={() => undefined}>
+            <p>Threads of the company</p>
+        </Tabs>
+    ),
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        const open = getComputedStyle(canvas.getByRole("tab", { name: "Threads" }));
+        const other = getComputedStyle(canvas.getByRole("tab", { name: "Overview" }));
+        await expect(open.borderBottomColor).not.toBe(other.borderBottomColor);
+        await expect(open.color).toBe(getComputedStyle(canvas.getByText("Threads of the company")).color);
     },
 };

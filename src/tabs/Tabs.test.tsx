@@ -37,14 +37,14 @@ it("gives back the tab pressed", () => {
     expect(new Set(onValueChange.mock.calls.flat())).toEqual(new Set(["knowledge"]));
 });
 
-it("keeps a disabled tab in its place in the row, disabled, skipped by the arrow keys and never given back when pressed", async () => {
+it("keeps a disabled tab in its place in the row and never gives it back when pressed; the arrow keys reach it and it says why", async () => {
     const onValueChange = vi.fn();
     render(
         <Tabs
             label="Company"
             tabs={[
                 { value: "overview", label: "Overview" },
-                { value: "threads", label: "Threads", disabled: true },
+                { value: "threads", label: "Threads", disabledBecause: "No threads yet." },
                 { value: "knowledge", label: "Knowledge" },
             ]}
             value="overview"
@@ -56,8 +56,8 @@ it("keeps a disabled tab in its place in the row, disabled, skipped by the arrow
 
     expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Overview", "Threads", "Knowledge"]);
     const disabled = screen.getByRole("tab", { name: "Threads" });
-    expect(disabled.hasAttribute("disabled")).toBe(true);
-    expect(screen.getByRole("tab", { name: "Knowledge" }).hasAttribute("disabled")).toBe(false);
+    expect(disabled.getAttribute("aria-disabled")).toBe("true");
+    expect(screen.getByRole("tab", { name: "Knowledge" }).getAttribute("aria-disabled")).toBe("false");
 
     fireEvent.mouseDown(disabled, { button: 0 });
     fireEvent.click(disabled);
@@ -69,6 +69,30 @@ it("keeps a disabled tab in its place in the row, disabled, skipped by the arrow
     fireEvent.keyDown(first, { key: "ArrowRight" });
 
     await waitFor(() => {
-        expect(document.activeElement).toBe(screen.getByRole("tab", { name: "Knowledge" }));
+        expect(document.activeElement).toBe(disabled);
     });
+    expect((await screen.findByRole("tooltip")).textContent).toBe("No threads yet.");
+    expect(onValueChange).not.toHaveBeenCalled();
+});
+
+it("says why a disabled tab is disabled when the pointer rests on it, and nothing on the others", async () => {
+    render(
+        <Tabs
+            label="Company"
+            tabs={[
+                { value: "overview", label: "Overview" },
+                { value: "threads", label: "Threads", disabledBecause: "No threads yet." },
+            ]}
+            value="overview"
+            onValueChange={vi.fn()}
+        >
+            <p>Thesis</p>
+        </Tabs>,
+    );
+
+    fireEvent.pointerMove(screen.getByRole("tab", { name: "Overview" }));
+    expect(screen.queryByRole("tooltip")).toBeNull();
+
+    fireEvent.pointerMove(screen.getByRole("tab", { name: "Threads" }));
+    expect((await screen.findByRole("tooltip")).textContent).toBe("No threads yet.");
 });
