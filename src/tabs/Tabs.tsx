@@ -31,7 +31,7 @@ export function Tabs<Value extends string>({
                         <RadixTabs.Trigger
                             value={tab.value}
                             aria-disabled={disabledBecause !== undefined}
-                            className="-mb-px flex cursor-pointer items-center gap-2 border-b-2 border-transparent px-1 pb-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-disabled:cursor-not-allowed aria-disabled:text-placeholder aria-disabled:hover:text-placeholder data-[state=active]:border-primary data-[state=active]:text-foreground"
+                            className="-mb-px flex cursor-pointer items-center gap-2 border-b-2 border-transparent px-1 pb-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-disabled:cursor-not-allowed aria-disabled:text-placeholder aria-disabled:hover:text-placeholder aria-selected:border-primary aria-selected:text-foreground aria-selected:hover:text-foreground"
                         >
                             {tab.label}
                             {tab.aside}

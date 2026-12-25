@@ -88,3 +88,18 @@ export const SaysWhyATabIsGrey: Story = {
         await expect(await screen.findByRole("tooltip")).toHaveTextContent("No threads yet.");
     },
 };
+
+export const KeepsTheLookOfTheOpenTabWhenItIsGrey: Story = {
+    render: () => (
+        <Tabs label="Company" tabs={NEW_COMPANY_TABS} value="threads" onValueChange={() => undefined}>
+            <p>Threads of the company</p>
+        </Tabs>
+    ),
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        const open = getComputedStyle(canvas.getByRole("tab", { name: "Threads" }));
+        const other = getComputedStyle(canvas.getByRole("tab", { name: "Overview" }));
+        await expect(open.borderBottomColor).not.toBe(other.borderBottomColor);
+        await expect(open.color).toBe(getComputedStyle(canvas.getByText("Threads of the company")).color);
+    },
+};
